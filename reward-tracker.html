@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reward Tracker</title>
+  <style>
+    body { font-family: 'Poppins', sans-serif; text-align: center; background: #0b1f3a; color: white; padding: 20px; }
+    .card { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 20px; max-width: 400px; margin: auto; }
+    button { background: #4e6cff; border: none; color: white; padding: 10px 20px; border-radius: 10px; cursor: pointer; }
+    button:hover { background: #6e8cff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌟 Reward Tracker 🌟</h1>
+    <h2>Total Points: <span id="points">0</span></h2>
+    <div id="tasks">
+      <p><input type="checkbox" onchange="addPoints(2)"> Mission Completed (+2)</p>
+      <p><input type="checkbox" onchange="addPoints(3)"> Chores Done (+3)</p>
+      <p><input type="checkbox" onchange="addPoints(4)"> Reading Time (+4)</p>
+      <p><input type="checkbox" onchange="addPoints(1)"> Kindness Done (+1)</p>
+    </div>
+    <h3>🎁 Rewards Store 🎁</h3>
+    <button onclick="redeem(10)">15 min Screen Time (-10)</button>
+    <button onclick="redeem(15)">Choose Dessert (-15)</button>
+  </div>
+
+  <script>
+    let points = 0;
+    function addPoints(value) {
+      points += value;
+      document.getElementById('points').textContent = points;
+    }
+    function redeem(cost) {
+      if(points >= cost){
+        points -= cost;
+        alert('Reward Redeemed! 🎉');
+        document.getElementById('points').textContent = points;
+      } else {
+        alert('Not enough points!');
+      }
+    }
+  </script>
+</body>
+</html>
